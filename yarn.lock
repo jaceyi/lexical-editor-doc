@@ -382,10 +382,10 @@
   resolved "https://registry.npmjs.org/@floating-ui/utils/-/utils-0.2.11.tgz#a269e055e40e2f45873bae9d1a2fdccbd314ea3f"
   integrity sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==
 
-"@jaceyi/lexical-editor@^0.0.6":
-  version "0.0.6"
-  resolved "https://registry.npmjs.org/@jaceyi/lexical-editor/-/lexical-editor-0.0.6.tgz#b4aac9527b21b49c8688c5db44aa8923971d7591"
-  integrity sha512-arpfBByxAItko6/l4P2JJCqgQi0tyVg4oLccNIqpMvVVCl5c/R5LQvAZyxP4ZLgvsTPIbn3F8Zt1oN8iBSHVpQ==
+"@jaceyi/lexical-editor@^0.1.0":
+  version "0.1.0"
+  resolved "https://registry.npmjs.org/@jaceyi/lexical-editor/-/lexical-editor-0.1.0.tgz#23d621aaf0d0313dcd3de74c94207cf865e21adc"
+  integrity sha512-fJPCauwfF7zxo7Ukqn8RlVonaMFV8h+yHxXwNnGJrRWGrRuvIu2liIi35yYl62YXPROSzCd4Ndp/TuahiLe/kQ==
   dependencies:
     "@lexical/react" "^0.39.0"
     "@lexical/utils" "^0.39.0"

@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo, useState } from "react";
 import Editor, { EditorJSONValue, useJSONHandle } from "@jaceyi/lexical-editor";
+import { useDocLocale } from "../locale";
 
 const sampleJSONState: EditorJSONValue = {
   root: {
@@ -46,6 +47,7 @@ export const JsonModeDemo = ({ editorThemeMode }: JsonModeDemoProps) => {
     JSON.stringify(sampleJSONState, null, 2),
   );
   const [jsonError, setJSONError] = useState("");
+  const { localeKey, locale } = useDocLocale();
 
   const handleUploadFile = useCallback((file: File) => {
     return new Promise<{ url: string; name: string }>((resolve) => {
@@ -75,9 +77,9 @@ export const JsonModeDemo = ({ editorThemeMode }: JsonModeDemoProps) => {
       setJSONInput(parsed);
       setJSONError("");
     } catch {
-      setJSONError("JSON 格式不正确，请检查后重试。");
+      setJSONError(locale.jsonFormatError);
     }
-  }, [jsonTextarea, setJSONInput]);
+  }, [jsonTextarea, setJSONInput, locale.jsonFormatError]);
 
   return (
     <div className="space-y-4">
@@ -90,7 +92,7 @@ export const JsonModeDemo = ({ editorThemeMode }: JsonModeDemoProps) => {
             setJSONError("");
           }}
         >
-          外部设置 JSON
+          {locale.setJsonExternal}
         </button>
         <button
           className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-700 transition hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 md:text-sm"
@@ -99,7 +101,7 @@ export const JsonModeDemo = ({ editorThemeMode }: JsonModeDemoProps) => {
             setJSONError("");
           }}
         >
-          清空
+          {locale.clear}
         </button>
       </div>
 
@@ -107,6 +109,7 @@ export const JsonModeDemo = ({ editorThemeMode }: JsonModeDemoProps) => {
         namespace="JsonEditor"
         mode="json"
         themeMode={editorThemeMode}
+        locale={localeKey}
         config={editorConfig}
         autoFocus={false}
         {...jsonEditorProps}
@@ -114,7 +117,7 @@ export const JsonModeDemo = ({ editorThemeMode }: JsonModeDemoProps) => {
 
       <div className="rounded-lg bg-slate-50 px-3 py-2.5 dark:bg-slate-800/70">
         <p className="mb-1.5 text-[11px] font-medium tracking-wide text-slate-500 dark:text-slate-300">
-          JSON 输出
+          {locale.jsonOutput}
         </p>
         <pre className="max-h-44 overflow-auto whitespace-pre-wrap break-all text-xs leading-5 text-slate-700 dark:text-slate-100 md:text-sm">
           {jsonOutput && JSON.stringify(jsonOutput, null, 2)}
@@ -123,7 +126,7 @@ export const JsonModeDemo = ({ editorThemeMode }: JsonModeDemoProps) => {
 
       <div className="rounded-lg bg-slate-50 px-3 py-2.5 dark:bg-slate-800/70">
         <p className="mb-1.5 text-[11px] font-medium tracking-wide text-slate-500 dark:text-slate-300">
-          外部 JSON 输入（可编辑后应用）
+          {locale.jsonInput}
         </p>
         <textarea
           className="h-48 w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-xs leading-5 text-slate-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-sky-400 dark:focus:ring-sky-300/30"
@@ -135,7 +138,7 @@ export const JsonModeDemo = ({ editorThemeMode }: JsonModeDemoProps) => {
             className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-700 transition hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 md:text-sm"
             onClick={applyTextareaToJSONEditor}
           >
-            应用到编辑器
+            {locale.applyToEditor}
           </button>
           {jsonError ? (
             <span className="text-xs text-red-600 dark:text-red-400">

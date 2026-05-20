@@ -1,18 +1,21 @@
 import React from 'react';
 import { ThemeMode } from '../hooks/useThemeMode';
+import { useDocLocale } from '../locale';
 
 interface ThemeSwitchProps {
   mode: ThemeMode;
   onChange: (mode: ThemeMode) => void;
 }
 
-const themeOptions: Array<{ label: string; value: ThemeMode }> = [
-  { label: '系统', value: 'system' },
-  { label: '浅色', value: 'light' },
-  { label: '深色', value: 'dark' }
-];
-
 export const ThemeSwitch = ({ mode, onChange }: ThemeSwitchProps) => {
+  const { locale } = useDocLocale();
+
+  const themeOptions: Array<{ label: string; value: ThemeMode }> = [
+    { label: locale.themeSystem, value: 'system' },
+    { label: locale.themeLight, value: 'light' },
+    { label: locale.themeDark, value: 'dark' }
+  ];
+
   return (
     <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white/90 p-1 backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900/90">
       {themeOptions.map(option => (

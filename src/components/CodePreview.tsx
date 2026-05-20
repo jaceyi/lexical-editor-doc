@@ -3,6 +3,7 @@ import Prism from 'prismjs';
 import 'prismjs/components/prism-jsx';
 import 'prismjs/components/prism-typescript';
 import 'prismjs/components/prism-tsx';
+import { useDocLocale } from '../locale';
 
 interface CodePreviewProps {
   code: string;
@@ -12,6 +13,7 @@ interface CodePreviewProps {
 export const CodePreview = ({ code, language = 'tsx' }: CodePreviewProps) => {
   const codeRef = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
+  const { locale } = useDocLocale();
 
   useEffect(() => {
     if (codeRef.current) {
@@ -41,7 +43,7 @@ export const CodePreview = ({ code, language = 'tsx' }: CodePreviewProps) => {
           className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 transition hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600"
           onClick={handleCopy}
         >
-          {copied ? '已复制' : '复制代码'}
+          {copied ? locale.copied : locale.copyCode}
         </button>
       </div>
       <pre className="doc-code-preview m-0 overflow-x-auto p-3.5 text-[11px] leading-5 md:p-4 md:text-xs">

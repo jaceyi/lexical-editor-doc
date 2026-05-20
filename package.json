@@ -10,7 +10,7 @@
     "_unlink": "yarn unlink @jaceyi/lexical-editor"
   },
   "dependencies": {
-    "@jaceyi/lexical-editor": "^0.0.6",
+    "@jaceyi/lexical-editor": "^0.1.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "prismjs": "^1.30.0",

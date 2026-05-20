@@ -1,5 +1,6 @@
 import React, { ReactNode, useState } from 'react';
 import { CodePreview } from './CodePreview';
+import { useDocLocale } from '../locale';
 
 interface DemoPreviewCardProps {
   title: string;
@@ -15,6 +16,7 @@ export const DemoPreviewCard = ({
   children
 }: DemoPreviewCardProps) => {
   const [activeTab, setActiveTab] = useState<'preview' | 'code'>('preview');
+  const { locale } = useDocLocale();
 
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900 md:p-5">
@@ -32,7 +34,7 @@ export const DemoPreviewCard = ({
           }`}
           onClick={() => setActiveTab('preview')}
         >
-          Demo 预览
+          {locale.demoPreview}
         </button>
         <button
           className={`rounded-lg px-3 py-1.5 text-xs font-medium transition md:text-sm ${
@@ -42,7 +44,7 @@ export const DemoPreviewCard = ({
           }`}
           onClick={() => setActiveTab('code')}
         >
-          代码
+          {locale.code}
         </button>
       </div>
 

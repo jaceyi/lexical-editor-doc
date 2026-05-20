@@ -2,16 +2,19 @@ import React from 'react';
 import { DemoPreviewCard } from '../components/DemoPreviewCard';
 import { HtmlModeDemo } from '../demos/HtmlModeDemo';
 import htmlModeDemoSource from '../demos/HtmlModeDemo.tsx?raw';
+import { useDocLocale } from '../locale';
 
 interface HtmlDemoSectionProps {
   editorThemeMode: 'light' | 'dark';
 }
 
 export const HtmlDemoSection = ({ editorThemeMode }: HtmlDemoSectionProps) => {
+  const { locale } = useDocLocale();
+
   return (
     <DemoPreviewCard
-      title="HTML 模式 Demo"
-      description="HTML 作为输入与输出格式，适合表单提交、内容存储为字符串等场景。"
+      title={locale.htmlDemoTitle}
+      description={locale.htmlDemoDescription}
       code={htmlModeDemoSource}
     >
       <HtmlModeDemo editorThemeMode={editorThemeMode} />

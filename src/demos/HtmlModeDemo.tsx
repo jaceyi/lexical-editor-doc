@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo } from "react";
 import Editor, { useHTMLHandle } from "@jaceyi/lexical-editor";
+import { useDocLocale } from "../locale";
 
 interface HtmlModeDemoProps {
   editorThemeMode: "light" | "dark";
@@ -11,6 +12,7 @@ export const HtmlModeDemo = ({ editorThemeMode }: HtmlModeDemoProps) => {
       initialValue:
         '<h2><span>HTML Mode</span></h2><p><span data-lexical-mention="true" data-lexical-mention-trigger="@" data-lexical-mention-value="Jace">@Jace</span><span> </span><span class="theme__textKeyword" data-lexical-keyword="true">keyword</span></p>',
     });
+  const { localeKey, locale } = useDocLocale();
 
   const handleUploadFile = useCallback((file: File) => {
     return new Promise<{ url: string; name: string }>((resolve) => {
@@ -45,7 +47,7 @@ export const HtmlModeDemo = ({ editorThemeMode }: HtmlModeDemoProps) => {
             );
           }}
         >
-          外部设置 HTML
+          {locale.setHtmlExternal}
         </button>
         <button
           className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-700 transition hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 md:text-sm"
@@ -53,7 +55,7 @@ export const HtmlModeDemo = ({ editorThemeMode }: HtmlModeDemoProps) => {
             setHTMLInput("");
           }}
         >
-          清空
+          {locale.clear}
         </button>
       </div>
 
@@ -61,6 +63,7 @@ export const HtmlModeDemo = ({ editorThemeMode }: HtmlModeDemoProps) => {
         namespace="HtmlEditor"
         mode="html"
         themeMode={editorThemeMode}
+        locale={localeKey}
         config={editorConfig}
         autoFocus={false}
         {...htmlEditorProps}
@@ -68,7 +71,7 @@ export const HtmlModeDemo = ({ editorThemeMode }: HtmlModeDemoProps) => {
 
       <div className="rounded-lg bg-slate-50 px-3 py-2.5 dark:bg-slate-800/70">
         <p className="mb-1.5 text-[11px] font-medium tracking-wide text-slate-500 dark:text-slate-300">
-          HTML 输出
+          {locale.htmlOutput}
         </p>
         <pre className="overflow-x-auto whitespace-pre-wrap break-all text-xs leading-5 text-slate-700 dark:text-slate-100 md:text-sm">
           {htmlOutput || "<empty />"}
@@ -77,13 +80,14 @@ export const HtmlModeDemo = ({ editorThemeMode }: HtmlModeDemoProps) => {
 
       <div className="rounded-lg bg-slate-50 px-3 py-2.5 dark:bg-slate-800/70">
         <p className="mb-1.5 text-[11px] font-medium tracking-wide text-slate-500 dark:text-slate-300">
-          HTML 只读渲染
+          {locale.htmlReadOnly}
         </p>
         <Editor
           namespace="HtmlReadOnly"
           mode="html"
           themeMode={editorThemeMode}
           isEditable={false}
+          locale={localeKey}
           value={htmlOutput}
           config={editorConfig}
         />
