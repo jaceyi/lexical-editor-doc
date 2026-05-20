@@ -123,6 +123,14 @@ export const apiGroups: ApiGroup[] = [
         required: false,
         description: "关键词高亮匹配规则。",
       },
+      {
+        name: "toolbar",
+        type: "ToolbarFeatureKey[] | false",
+        defaultValue: "undefined",
+        required: false,
+        description:
+          "工具栏功能配置。传 false 隐藏整个工具栏；传数组以白名单模式仅展示指定功能（如 ['bold', 'italic', 'link']）；不传则展示全部。可用值见 TOOLBAR_FEATURES 常量。",
+      },
     ],
   },
   {
@@ -235,6 +243,32 @@ export const apiGroups: ApiGroup[] = [
         required: false,
         description: "建议列表最多展示的条目数量。",
       },
+    ],
+  },
+  {
+    title: "TOOLBAR_FEATURES",
+    sourceLinks: [
+      {
+        label: "源码（consts）",
+        url: "https://github.com/jaceyi/lexical-editor/blob/main/src/utils/consts.ts",
+      },
+    ],
+    fields: [
+      { name: "blockFormat", type: "string", defaultValue: "'blockFormat'", required: false, description: "块级格式下拉（标题、列表、引用等）。" },
+      { name: "bold", type: "string", defaultValue: "'bold'", required: false, description: "加粗。" },
+      { name: "italic", type: "string", defaultValue: "'italic'", required: false, description: "斜体。" },
+      { name: "underline", type: "string", defaultValue: "'underline'", required: false, description: "下划线。" },
+      { name: "strikethrough", type: "string", defaultValue: "'strikethrough'", required: false, description: "删除线。" },
+      { name: "fontColor", type: "string", defaultValue: "'fontColor'", required: false, description: "字体颜色。" },
+      { name: "backgroundColor", type: "string", defaultValue: "'backgroundColor'", required: false, description: "背景色。" },
+      { name: "formatPainter", type: "string", defaultValue: "'formatPainter'", required: false, description: "格式刷。" },
+      { name: "clearStyle", type: "string", defaultValue: "'clearStyle'", required: false, description: "清除样式。" },
+      { name: "fontFamily", type: "string", defaultValue: "'fontFamily'", required: false, description: "字体选择。" },
+      { name: "fontSize", type: "string", defaultValue: "'fontSize'", required: false, description: "字号选择。" },
+      { name: "blockAlign", type: "string", defaultValue: "'blockAlign'", required: false, description: "段落对齐。" },
+      { name: "link", type: "string", defaultValue: "'link'", required: false, description: "链接插入。" },
+      { name: "mention", type: "string", defaultValue: "'mention'", required: false, description: "提及（需同时配置 mentions）。" },
+      { name: "fileUpload", type: "string", defaultValue: "'fileUpload'", required: false, description: "文件上传（需同时配置 onUploadFile）。" },
     ],
   },
 ];
