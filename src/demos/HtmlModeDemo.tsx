@@ -61,7 +61,6 @@ export const HtmlModeDemo = ({ editorThemeMode }: HtmlModeDemoProps) => {
 
       <Editor
         namespace="HtmlEditor"
-        mode="html"
         themeMode={editorThemeMode}
         locale={localeKey}
         config={editorConfig}

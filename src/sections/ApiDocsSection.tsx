@@ -42,11 +42,11 @@ export const ApiDocsSection = () => {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[880px] table-fixed border-collapse text-left text-xs md:text-sm">
                 <colgroup>
-                  <col className="w-[26%]" />
-                  <col className="w-[28%]" />
-                  <col className="w-[12%]" />
-                  <col className="w-[8%]" />
-                  <col className="w-[26%]" />
+                  <col className="w-[25%]" />
+                  <col className="w-[22%]" />
+                  <col className="w-[18%]" />
+                  <col className="w-[10%]" />
+                  <col className="w-[25%]" />
                 </colgroup>
                 <thead className="bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                   <tr>

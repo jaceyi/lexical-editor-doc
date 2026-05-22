@@ -107,7 +107,6 @@ export const JsonModeDemo = ({ editorThemeMode }: JsonModeDemoProps) => {
 
       <Editor
         namespace="JsonEditor"
-        mode="json"
         themeMode={editorThemeMode}
         locale={localeKey}
         config={editorConfig}
