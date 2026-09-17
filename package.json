@@ -11,7 +11,7 @@
     "_unlink": "pnpm unlink @jaceyi/lexical-editor && pnpm install"
   },
   "dependencies": {
-    "@jaceyi/lexical-editor": "^1.0.0",
+    "@jaceyi/lexical-editor": "^1.0.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "prismjs": "^1.30.0",

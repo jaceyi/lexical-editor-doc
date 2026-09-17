@@ -5,6 +5,6 @@
 allowBuilds:
   esbuild: false
 
-# 全局 minimumReleaseAge 会拦截刚发布的版本，@jaceyi/lexical-editor 1.0.0 需要放行。
+# 全局 minimumReleaseAge 会拦截刚发布的版本，@jaceyi/lexical-editor 新版本需要放行。
 minimumReleaseAgeExclude:
-  - '@jaceyi/lexical-editor@1.0.0'
+  - '@jaceyi/lexical-editor@1.0.1'

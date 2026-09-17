@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@jaceyi/lexical-editor':
-        specifier: ^1.0.0
-        version: 1.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(yjs@13.6.32)
+        specifier: ^1.0.1
+        version: 1.0.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(yjs@13.6.32)
       '@types/react':
         specifier: ^19.2.14
         version: 19.3.0
@@ -293,8 +293,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@jaceyi/lexical-editor@1.0.0':
-    resolution: {integrity: sha512-opPotSr7jXYO+FHkZWNZo71kKxVeOmkylx8LtCm5Lq7W1QXSrBLxNi4GYhFO5xu7G0wO7PajPvDOUwkoCthPHQ==}
+  '@jaceyi/lexical-editor@1.0.1':
+    resolution: {integrity: sha512-DKK+wYve4XaB/6r+rpRQPiN2XZROHUkCm8Ci1WCx2xknjTsmqIn9mMUA4fR+Lsk3UBXh2D1hyEhKF0pO5rao/A==}
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
@@ -1341,7 +1341,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@jaceyi/lexical-editor@1.0.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(yjs@13.6.32)':
+  '@jaceyi/lexical-editor@1.0.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(yjs@13.6.32)':
     dependencies:
       '@lexical/html': 0.50.0
       '@lexical/link': 0.50.0
