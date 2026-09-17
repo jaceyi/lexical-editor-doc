@@ -1,16 +1,17 @@
 {
   "private": true,
   "license": "MIT",
+  "packageManager": "pnpm@11.20.0",
   "scripts": {
     "dev": "vite",
-    "start": "npm run dev",
-    "build": "vite build",
+    "start": "pnpm dev",
+    "build": "vite build && vite build --ssr src/prerender.tsx --outDir dist-ssr && node ./scripts/postbuild-prerender.mjs",
     "preview": "vite preview",
-    "_link": "yarn link @jaceyi/lexical-editor",
-    "_unlink": "yarn unlink @jaceyi/lexical-editor"
+    "_link": "pnpm link --global ../lexical-editor && pnpm link --global @jaceyi/lexical-editor",
+    "_unlink": "pnpm unlink @jaceyi/lexical-editor && pnpm install"
   },
   "dependencies": {
-    "@jaceyi/lexical-editor": "^0.2.0",
+    "@jaceyi/lexical-editor": "^1.0.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "prismjs": "^1.30.0",

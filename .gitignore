@@ -1,6 +1,7 @@
 node_modules
 dist
+dist-ssr
 .firebase
 .DS_Store
-yarn-error.log*
 npm-debug.log*
+pnpm-debug.log*

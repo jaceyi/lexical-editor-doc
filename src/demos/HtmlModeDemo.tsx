@@ -10,7 +10,7 @@ export const HtmlModeDemo = ({ editorThemeMode }: HtmlModeDemoProps) => {
   const [{ value: htmlOutput, onChange: setHTMLInput }, htmlEditorProps] =
     useHTMLHandle({
       initialValue:
-        '<h2><span>HTML Mode</span></h2><p><span data-lexical-mention="true" data-lexical-mention-trigger="@" data-lexical-mention-value="Jace">@Jace</span><span> </span><span class="theme__textKeyword" data-lexical-keyword="true">keyword</span></p>',
+        '<h2><span>HTML Mode</span></h2><p><span data-lexical-mention="true" data-lexical-mention-trigger="@" data-lexical-mention-value="Jace">@Jace</span><span> </span><span class="theme__textKeyword">keyword</span></p>',
     });
   const { localeKey, locale } = useDocLocale();
 

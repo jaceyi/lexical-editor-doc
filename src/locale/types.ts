@@ -122,6 +122,7 @@ export interface DocLocale {
   blockAlignDesc: string;
   linkDesc: string;
   mentionDesc: string;
+  imageUploadDesc: string;
   fileUploadDesc: string;
 
   // Locale group

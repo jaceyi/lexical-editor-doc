@@ -10,8 +10,7 @@ export const githubMentionOptionUrl =
   "https://github.com/jaceyi/lexical-editor/blob/main/src/plugins/MentionsPlugin/MentionOption.ts";
 
 export const installCommands = [
-  "npm install @jaceyi/lexical-editor",
-  "yarn add @jaceyi/lexical-editor",
+  "npm install @jaceyi/lexical-editor"
 ];
 
 export function getFeatureList(locale: DocLocale): string[] {
@@ -44,7 +43,7 @@ export function getApiGroups(locale: DocLocale): ApiGroup[] {
         { name: "isEditable", type: "boolean", defaultValue: "true", required: false, description: locale.isEditableDesc },
         { name: "config", type: "EditorConfig", defaultValue: "{}", required: false, description: locale.configDesc },
         { name: "themeMode", type: "'light' | 'dark'", defaultValue: "'light'", required: false, description: locale.themeModeDesc },
-        { name: "locale", type: "LocaleKey | Locale", defaultValue: "'zh-CN'", required: false, description: locale.localeDesc },
+        { name: "locale", type: "LocaleKey | Partial<Locale>", defaultValue: "'zh-CN'", required: false, description: locale.localeDesc },
       ],
     },
     {
@@ -126,6 +125,7 @@ export function getApiGroups(locale: DocLocale): ApiGroup[] {
         { name: "blockAlign", type: "string", defaultValue: "'blockAlign'", required: false, description: locale.blockAlignDesc },
         { name: "link", type: "string", defaultValue: "'link'", required: false, description: locale.linkDesc },
         { name: "mention", type: "string", defaultValue: "'mention'", required: false, description: locale.mentionDesc },
+        { name: "imageUpload", type: "string", defaultValue: "'imageUpload'", required: false, description: locale.imageUploadDesc },
         { name: "fileUpload", type: "string", defaultValue: "'fileUpload'", required: false, description: locale.fileUploadDesc },
       ],
     },
@@ -139,7 +139,7 @@ export function getApiGroups(locale: DocLocale): ApiGroup[] {
       ],
       fields: [
         { name: "LocaleKey", type: "'zh-CN' | 'en-US'", defaultValue: "'zh-CN'", required: false, description: locale.localeKeyDesc },
-        { name: "Locale", type: "object", defaultValue: "-", required: false, description: locale.localeDesc2 },
+        { name: "Locale", type: "Partial<Locale>", defaultValue: "-", required: false, description: locale.localeDesc2 },
         { name: "zhCN", type: "Locale", defaultValue: "-", required: false, description: locale.zhCNDesc },
         { name: "enUS", type: "Locale", defaultValue: "-", required: false, description: locale.enUSDesc },
       ],
